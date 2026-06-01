@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulso Manufactura Querétaro 2026 — RESEX / Skills-Depot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --ink:    #1a1a18;
+  --muted:  #6b6b60;
+  --faint:  #f0ede6;
+  --border: #ddd9d0;
+  --accent: #c94f2a;
+  --teal:   #1d9e75;
+  --amber:  #ba7517;
+  --page:   #faf8f3;
+  --white:  #ffffff;
+  --r:      8px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── HEADER ── */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; }
+.logo strong { color: var(--ink); }
+.header-cta {
+  font-size: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  padding: 7px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+.header-cta:hover { background: #a83f20; }
+
+/* ── HERO ── */
+.hero {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  max-width: 680px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 580px;
+  margin-bottom: 2rem;
+}
+.hero-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+}
+.hero-meta span { display: flex; align-items: center; gap: 6px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+/* ── CONTEXT BOX ── */
+.context {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem 2.5rem;
+}
+.context-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.ctx-item {
+  background: var(--white);
+  padding: 1.25rem 1.5rem;
+}
+.ctx-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ctx-label { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+/* ── SECTION ── */
+.section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── SEÑALES ── */
+.signals { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+.signal {
+  background: var(--white);
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.signal-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--border);
+  line-height: 1;
+  text-align: center;
+  padding-top: 2px;
+}
+.signal-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.signal-body { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.signal-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-top: 6px;
+  letter-spacing: .03em;
+}
+.tag-rojo    { background: #fdecea; color: #a32d2d; }
+.tag-ambar   { background: #faeeda; color: #854f0b; }
+.tag-verde   { background: #eaf3de; color: #3b6d11; }
+.tag-azul    { background: #e6f1fb; color: #185fa5; }
+.tag-neutral { background: var(--faint); color: var(--muted); }
+
+/* ── HIGHLIGHT BOX ── */
+.highlight {
+  border-left: 3px solid var(--accent);
+  background: var(--white);
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+}
+.highlight-label { font-size: 11px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+.highlight-text { font-size: 15px; line-height: 1.6; }
+.highlight-text strong { font-weight: 500; }
+
+/* ── RADAR ── */
+.radar-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 2rem;
+}
+.radar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.radar-chart-area { position: relative; height: 320px; }
+.dim-list { display: flex; flex-direction: column; gap: 10px; }
+.dim {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.dim:hover { border-color: #aaa; }
+.dim.active { border-color: var(--accent); }
+.dim-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.dim-name { font-size: 13px; font-weight: 500; }
+.dim-score { font-size: 13px; font-weight: 500; }
+.bar-bg { height: 4px; background: var(--faint); border-radius: 2px; margin-bottom: 5px; }
+.bar-fill { height: 4px; border-radius: 2px; transition: width .4s; }
+.dim-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
+.dim-detail { font-size: 11px; color: var(--muted); margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--border); display: none; line-height: 1.5; }
+.dim.active .dim-detail { display: block; }
+.legend { display: flex; gap: 16px; margin-top: 1rem; flex-wrap: wrap; }
+.leg { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.leg-line { width: 18px; height: 2px; border-radius: 1px; }
+
+/* Score badge */
+.score-badge { text-align: right; margin-bottom: 1.5rem; }
+.score-big { font-family: 'DM Serif Display', serif; font-size: 3.5rem; color: var(--amber); line-height: 1; }
+.score-denom { font-size: 1rem; color: var(--muted); }
+.score-label { font-size: 12px; color: var(--muted); }
+.score-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  background: #faeeda;
+  color: #854f0b;
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-top: 4px;
+}
+
+/* ── CTA ── */
+.cta-section {
+  background: var(--ink);
+  padding: 4rem 2rem;
+  margin-top: 4rem;
+}
+.cta-inner {
+  max-width: 580px;
+  margin: 0 auto;
+  text-align: center;
+}
+.cta-inner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  color: var(--white);
+  margin-bottom: .75rem;
+}
+.cta-inner p {
+  font-size: 15px;
+  color: rgba(255,255,255,.6);
+  margin-bottom: 2rem;
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: var(--r);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.cta-btn:hover { background: #a83f20; transform: translateY(-1px); }
+.cta-sub { font-size: 12px; color: rgba(255,255,255,.35); margin-top: 1rem; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .radar-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.75rem; }
+  .score-badge { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><strong>RESEX</strong> · Skills-Depot</div>
+  <a class="header-cta" href="#agendar">Hablar con un consultor</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Reporte sectorial · junio 2026</div>
+  <h1>Pulso Manufactura<br>Querétaro 2026</h1>
+  <p class="hero-sub">Cinco señales que están generando conversaciones en salas de dirección. Basado en análisis de 224 empresas del sector en la región.</p>
+  <div class="hero-meta">
+    <span><span class="dot"></span>224 empresas analizadas</span>
+    <span><span class="dot"></span>Automotriz · plásticos · metalmecánica · alimentos</span>
+    <span><span class="dot"></span>101 a 251+ empleados</span>
+    <span><span class="dot"></span>Fuente: RESEX / Skills-Depot · mayo–junio 2026</span>
+  </div>
+</section>
+
+<!-- CONTEXT NUMBERS -->
+<section class="context">
+  <div class="context-grid">
+    <div class="ctx-item">
+      <div class="ctx-num">+26.7%</div>
+      <div class="ctx-label">Incremento en recaudación de impuestos ambientales en QRO para 2026 vs año anterior</div>
+    </div>
+    <div class="ctx-item">
+      <div class="ctx-num">$800M</div>
+      <div class="ctx-label">Inversión de Frialsa en nuevo megacentro logístico de cadena fría inaugurado mayo 2026</div>
+    </div>
+    <div class="ctx-item">
+      <div class="ctx-num">5%</div>
+      <div class="ctx-label">Adopción real de agentes de IA en producción en empresas mexicanas (Deloitte Digital, 2026)</div>
+    </div>
+    <div class="ctx-item">
+      <div class="ctx-num">36%</div>
+      <div class="ctx-label">Aportación de la manufactura al PIB estatal de Querétaro — el sector más grande del estado</div>
+    </div>
+  </div>
+</section>
+
+<!-- SEÑALES -->
+<section class="section">
+  <h2 class="section-title">Cinco señales del sector</h2>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem;">Observamos tendencias. No decimos si están bien o mal — solo documentamos lo que está pasando y qué preguntas está generando en las empresas de la región.</p>
+
+  <div class="signals">
+
+    <div class="signal">
+      <div class="signal-num">01</div>
+      <div>
+        <div class="signal-title">Adopción de inteligencia artificial: del piloto al abandono</div>
+        <p class="signal-body">La mayoría de las empresas manufactureras de la región iniciaron al menos un piloto de IA en los últimos 18 meses. La tasa de proyectos que llegaron a producción es inferior al 10%. Las razones más citadas: costo de tokens, falta de integración con sistemas existentes y ausencia de un caso de negocio definido antes de iniciar. Sin embargo, un grupo minoritario reporta agentes operando en áreas específicas — calidad de línea, reclutamiento, análisis de inventarios — con resultados medibles.</p>
+        <span class="signal-tag tag-ambar">Bifurcación: los que avanzan se distancian</span>
+      </div>
+    </div>
+
+    <div class="signal">
+      <div class="signal-num">02</div>
+      <div>
+        <div class="signal-title">Continuidad operativa: el riesgo que nadie documenta</div>
+        <p class="signal-body">En plantas con operación continua 24/7, la pregunta sobre planes de recuperación ante desastres (DRP) genera respuestas que van desde documentos formales actualizados hasta "lo tenemos en la cabeza de una persona". La integración entre sistemas de operación (OT) y sistemas de información (IT) sigue siendo el eslabón más débil. El crecimiento de Querétaro como hub logístico está elevando la interdependencia entre plantas — lo que antes era un problema local ahora puede afectar cadenas de suministro completas.</p>
+        <span class="signal-tag tag-rojo">Riesgo subestimado · creciente dependencia regional</span>
+      </div>
+    </div>
+
+    <div class="signal">
+      <div class="signal-num">03</div>
+      <div>
+        <div class="signal-title">Normatividad ambiental: entre el cumplimiento y el amparo</div>
+        <p class="signal-body">El impuesto ecológico estatal ha generado tres respuestas distintas en las empresas de la región: pago directo, pago con compensación mediante el Sello QRO de bajas emisiones, y amparo legal. Un tribunal declaró inconstitucional el impuesto para al menos una empresa en 2025, lo que abre precedente. Al mismo tiempo, clientes del sector automotriz y alimenticio están incorporando criterios ESG en sus auditorías a proveedores, creando una presión independiente al marco fiscal local.</p>
+        <span class="signal-tag tag-neutral">Tres estrategias · ninguna dominante</span>
+      </div>
+    </div>
+
+    <div class="signal">
+      <div class="signal-num">04</div>
+      <div>
+        <div class="signal-title">Automatización: dos velocidades en el mismo corredor industrial</div>
+        <p class="signal-body">Querétaro concentra tanto plantas con automatización de clase mundial (Industria 4.0 con gemelos digitales y conectividad OT/IT) como empresas medianas con PLCs instalados hace más de una década sin integración a sus sistemas de información. La inauguración del megacentro logístico de Frialsa con automatización de almacén y trazabilidad de temperatura en tiempo real marca un nuevo referente para el estándar de operación en la región, incluyendo proveedores y prestadores de servicio.</p>
+        <span class="signal-tag tag-azul">El referente se eleva · la brecha también</span>
+      </div>
+    </div>
+
+    <div class="signal">
+      <div class="signal-num">05</div>
+      <div>
+        <div class="signal-title">Capital humano: rotación, generaciones y nuevas credenciales</div>
+        <p class="signal-body">La rotación de personal operativo en manufactura QRO muestra variaciones significativas entre empresas del mismo subsector. Algunos reportan reducción gracias a programas de retención y desarrollo; otros, incremento atribuido a la expansión de nuevos parques industriales que compiten por el mismo talento. La brecha generacional entre operadores senior (con conocimiento tácito crítico) y nuevos ingresos (con mayor afinidad digital) está generando demanda de programas de microcredenciales y certificaciones por competencias específicas.</p>
+        <span class="signal-tag tag-ambar">Mercado laboral en tensión · talento digital escaso</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="highlight">
+    <div class="highlight-label">Dato local destacado</div>
+    <p class="highlight-text">El <strong>Centro de Distribución Puerta Querétaro de Frialsa</strong> — inaugurado el 28 de mayo de 2026 con una inversión de más de 400 millones de pesos y planes de expansión a 800 mdp para 2027 — eleva el estándar de automatización logística en la región. Con 40,000 posiciones proyectadas, tecnología de trazabilidad en tiempo real y celdas solares de 700 kW, establece un nuevo benchmark de madurez operativa que impacta directamente a sus proveedores y clientes manufactureros en el corredor industrial queretano.</p>
+  </div>
+</section>
+
+<!-- RADAR -->
+<section class="section">
+  <h2 class="section-title">Diagnóstico de madurez: perfil sector manufactura QRO</h2>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:1.5rem;">Los scores reflejan el promedio observado en el sector. Haga clic en cada eje para ver el detalle y las implicaciones para su operación.</p>
+
+  <div class="radar-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+      <div>
+        <div style="font-size:13px;color:var(--muted);">Índice de madurez sectorial</div>
+        <div class="score-big">46<span class="score-denom">/100</span></div>
+        <span class="score-tag" id="stag">Brecha media-alta</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);max-width:280px;line-height:1.5;">
+        Benchmark calculado sobre señales públicas: vacantes, sitios web, certificaciones, bolsas de trabajo y registros DENUE. Mayo–junio 2026.
+      </div>
+    </div>
+
+    <div class="radar-grid">
+      <div>
+        <div class="radar-chart-area">
+          <canvas id="radarChart" role="img" aria-label="Radar de 5 ejes manufactura QRO: Adopción IA 30, DRP/Continuidad 38, Almacenamiento 45, Automatización 52, Capital Humano 65"></canvas>
+        </div>
+        <div class="legend">
+          <div class="leg"><div class="leg-line" style="background:#c94f2a;"></div>Sector QRO promedio</div>
+          <div class="leg"><div class="leg-line" style="border-top:2px dashed #1d9e75;height:0;background:none;"></div>Benchmark nacional</div>
+        </div>
+      </div>
+
+      <div class="dim-list">
+        <div class="dim active" onclick="selectDim(this,0)">
+          <div class="dim-top"><span class="dim-name">Adopción de IA</span><span class="dim-score" style="color:#a32d2d">30/100</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:30%;background:#e24b4a;"></div></div>
+          <div class="dim-note">Pilotos frecuentes · producción escasa</div>
+          <div class="dim-detail">El costo de tokens es la barrera #1. Modelos open-source como DeepSeek ofrecen alternativas a menos de $0.02/1K tokens. Los casos de uso con mayor ROI en manufactura: calidad predictiva de línea, reclutamiento AI y análisis de inventarios. Un agente bien definido puede estar operando en 6–8 semanas.</div>
+        </div>
+        <div class="dim" onclick="selectDim(this,1)">
+          <div class="dim-top"><span class="dim-name">DRP / Continuidad operativa</span><span class="dim-score" style="color:#a32d2d">38/100</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:38%;background:#e24b4a;"></div></div>
+          <div class="dim-note">Riesgo crítico sin documentar en mayoría</div>
+          <div class="dim-detail">Una parada no planeada en línea automotriz cuesta $50K–$500K USD/hora. El 78% de plantas medianas en México no tiene RTO/RPO definidos. La integración OT→IT es el eslabón más débil. El crecimiento logístico de QRO eleva la interdependencia.</div>
+        </div>
+        <div class="dim" onclick="selectDim(this,2)">
+          <div class="dim-top"><span class="dim-name">Almacenamiento e infraestructura</span><span class="dim-score" style="color:#ba7517">45/100</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:45%;background:#ef9f27;"></div></div>
+          <div class="dim-note">Infraestructura activa · sin tiering ni integración OT</div>
+          <div class="dim-detail">La mayoría tiene NAS/SAN básico pero sin deduplicación, sin tiering y sin respaldo de datos de planta en tiempo real. El nuevo estándar logístico de Frialsa eleva la presión sobre proveedores. IBM Storage y AWS S3/Glacier son las entradas más claras para el sector.</div>
+        </div>
+        <div class="dim" onclick="selectDim(this,3)">
+          <div class="dim-top"><span class="dim-name">Automatización / Industria 4.0</span><span class="dim-score" style="color:#ba7517">52/100</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:52%;background:#ef9f27;"></div></div>
+          <div class="dim-note">PLCs en silos · sin visibilidad en tiempo real</div>
+          <div class="dim-detail">Dos velocidades en el mismo corredor: plantas con gemelos digitales y conectividad total vs. maquinaria de décadas sin integración. La brecha se amplía con cada nueva inversión de los líderes del sector. Casos con TwinCAT/Siemens son candidatos directos para middleware OT→IT.</div>
+        </div>
+        <div class="dim" onclick="selectDim(this,4)">
+          <div class="dim-top"><span class="dim-name">Capital humano en transición</span><span class="dim-score" style="color:#0f6e56">65/100</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:65%;background:#1d9e75;"></div></div>
+          <div class="dim-note">Alta rotación · brecha generacional visible</div>
+          <div class="dim-detail">Rotación promedio en manufactura QRO: 18–35% anual en operadores. Costo por posición repuesta: 1.5–3 meses de salario. La expansión de nuevos parques industriales agudiza la competencia por talento. Programas de microcredenciales y certificación por competencias (CONOCER EC) muestran los mejores índices de retención.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="agendar">
+  <div class="cta-inner">
+    <h2>¿En cuál de estas dimensiones tiene mayor brecha su empresa?</h2>
+    <p>Una conversación de 20 minutos con un consultor de Skills-Depot puede ubicar a su empresa en el mapa y priorizar dónde actuar primero.</p>
+    <a class="cta-btn" href="mailto:adrian@skills-depot.com?subject=Diagnóstico%20manufactura%20QRO%202026&body=Hola%20Adrián%2C%20vi%20el%20reporte%20Pulso%20Manufactura%20QRO%202026%20y%20me%20gustaría%20agendar%20una%20conversación.">Agendar conversación de 20 minutos</a>
+    <p class="cta-sub">Sin compromiso · Diagnóstico inicial sin costo</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Skills-Depot · RESEX · skills-depot.com · Información con fines de análisis sectorial. Fuentes: DENUE, SEDESU QRO, Deloitte Digital, Secretaría de Finanzas del Estado de Querétaro, Frialsa Frigoríficos, index Querétaro.</p>
+</footer>
+
+<script>
+const EMPRESA = [30, 38, 45, 52, 65];
+const BENCH   = [42, 50, 58, 62, 72];
+const LABELS  = ['Adopción\nde IA', 'DRP /\nContinuidad', 'Almacenamiento\ne infra', 'Automatización\n/ Ind 4.0', 'Capital\nhumano'];
+
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: LABELS,
+    datasets: [
+      {
+        label: 'Sector QRO',
+        data: EMPRESA,
+        borderColor: '#c94f2a',
+        backgroundColor: 'rgba(201,79,42,0.12)',
+        pointBackgroundColor: '#c94f2a',
+        pointRadius: 5,
+        borderWidth: 2,
+      },
+      {
+        label: 'Benchmark nacional',
+        data: BENCH,
+        borderColor: '#1d9e75',
+        backgroundColor: 'rgba(29,158,117,0.06)',
+        pointBackgroundColor: '#1d9e75',
+        pointRadius: 4,
+        borderWidth: 1.5,
+        borderDash: [5, 4],
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        ticks: { stepSize: 25, display: false },
+        grid: { color: 'rgba(0,0,0,0.07)' },
+        angleLines: { color: 'rgba(0,0,0,0.07)' },
+        pointLabels: { color: '#6b6b60', font: { size: 11, family: 'DM Sans' } }
+      }
+    }
+  }
+});
+
+function selectDim(el, idx) {
+  document.querySelectorAll('.dim').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// UTM capture — log source to console (Railway can capture via stdout if needed)
+const params = new URLSearchParams(window.location.search);
+const utm = params.get('utm') || params.get('source') || 'directo';
+console.log('Visita desde:', utm, '| timestamp:', new Date().toISOString());
+</script>
+</body>
+</html>
